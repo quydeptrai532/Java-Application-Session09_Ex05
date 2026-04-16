@@ -1,0 +1,26 @@
+1. Kịch bản:
+Khách hàng cố tình (hoặc vô tình) nhập URL có mã ngôn ngữ không tồn tại trong hệ thống: http://localhost:8080/ex05/?lang=ar.
+
+2. Quá trình xử lý (Không sập hệ thống):
+
+Khi URL được gọi, LocaleChangeInterceptor (đã được cấu hình trong WebConfig) vẫn hoạt động bình thường, nó bắt được yêu cầu đổi ngôn ngữ sang ar.
+
+Spring Web MVC nhận yêu cầu và tìm kiếm file từ điển tương ứng là messages_ar.properties trong thư mục resources.
+
+Vì file này không tồn tại, Spring kích hoạt cơ chế an toàn (Fallback).
+
+Thay vì ném ra Exception (như NoSuchMessageException làm trắng trang web), Spring tự động lùi về (fallback) đọc file từ điển gốc (không có đuôi ngôn ngữ), đó là file messages.properties.
+
+3. Kết quả hiển thị (Bằng chứng):
+
+Trình duyệt vẫn tải trang index.html thành công, không xuất hiện lỗi 404 hay 500.
+
+Các từ khóa trên trang web (như Lời chào, Giỏ hàng, Khuyến mãi) được tự động lấy từ file messages.properties và hiển thị bằng Tiếng Anh (English) - ngôn ngữ mặc định của hệ thống:
+
+#{greeting} -> "Hello, Welcome!"
+
+#{cart} -> "Shopping Cart"
+
+#{promo} -> "Special Promotions"
+
+Kết luận: Hệ thống đã vượt qua bẫy dữ liệu an toàn, đảm bảo trải nghiệm người dùng không bị gián đoạn khi gặp tham số ngôn ngữ lạ.

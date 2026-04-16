@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RikkeiMall Global</title>
+</head>
+<body>
+<nav>
+    <a th:href="@{/(lang='en')}">English</a> |
+    <a th:href="@{/(lang='ja')}">日本語 (Tiếng Nhật)</a> |
+    <a th:href="@{/(lang='ko')}">한국어 (Tiếng Hàn)</a>
+</nav>
+<hr>
+
+<h1 th:text="#{greeting}"></h1>
+<ul>
+    <li th:text="#{cart}"></li>
+    <li th:text="#{promo}"></li>
+</ul>
+</body>
+</html>

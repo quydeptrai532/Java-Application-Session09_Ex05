@@ -1,0 +1,16 @@
+Phần 1 - Phân tích Kiến trúc & Logic
+1. Sơ đồ luồng hoạt động (Data Flow)
+
+Bước 1: Khách hàng click vào URL có chứa tham số ngôn ngữ (VD: /?lang=ja).
+
+Bước 2 (Đánh chặn): Spring cung cấp một công cụ tên là LocaleChangeInterceptor. Nó đứng gác ở cửa ngõ, hễ thấy Request nào có tham số lang bay vào, nó sẽ chộp lấy và ra lệnh đổi ngôn ngữ hệ thống theo giá trị đó.
+
+Bước 3 (Ghi nhớ): Sau khi đổi ngôn ngữ, hệ thống gọi đến một LocaleResolver để quyết định xem sẽ "nhớ" lựa chọn này ở đâu.
+
+Bước 4 (Render): Thymeleaf đọc cấu hình ngôn ngữ hiện tại, tìm file .properties tương ứng, bốc từ vựng ném vào file index.html và trả về cho khách.
+
+2. Quyết định: Dùng Session hay Cookie?
+
+BẮT BUỘC DÙNG CookieLocaleResolver.
+
+Lý do: Yêu cầu số 2 của sếp ghi rõ: "Hôm sau họ vào lại... web vẫn phải tự biết". Nếu dùng SessionLocaleResolver, dữ liệu ngôn ngữ sẽ bị bay màu ngay khi khách tắt trình duyệt đi ngủ. Chỉ có Cookie mới cho phép cài đặt thời gian sống (ví dụ 30 ngày) để nó nằm lỳ trong ổ cứng của khách, hôm sau mở lên vẫn còn
